@@ -1,100 +1,37 @@
-
 # Open Evidence
 
-## AI-Agent Authorization and Verification Toolkit
+**A Python research prototype for auditing recorded AI-agent actions against explicit authorization policies.**  
+Joe B. Williams · v0.2 · MIT License
 
-Version: 0.2 Prototype
+Open Evidence answers a narrow question: based on the supplied action record and policy, does the recorded action match an authorization rule? The evaluator returns a classification, a human-readable explanation, and flags about its limits.
 
-## Purpose
+- `AUTHORIZED`: The supplied record matches an authorization rule in the supplied policy.
+- `UNAUTHORIZED`: The supplied record does not match an authorization rule.
+- `INDETERMINATE`: The supplied information is insufficient to classify the action. Do not treat this outcome as permission to proceed.
 
-Open Evidence is an independently developed Python prototype for evaluating whether recorded AI-agent actions match explicitly defined authorization policies.
+## What is included
 
-It supports transparent, reproducible examination of policy-based authorization decisions.
+| File | Purpose |
+| --- | --- |
+| [`open_evidence.py`](open_evidence.py) | Standalone evaluator exposing `evaluate_action()` |
+| [`test_open_evidence.py`](test_open_evidence.py) | 17 authorization test cases |
+| [`test_boundary_cases.py`](test_boundary_cases.py) | 18 boundary test cases |
+| [`Open_Evidence_Audit_v02.json`](Open_Evidence_Audit_v02.json) | Synthetic demonstration report generated separately in Colab |
+| [`SHA256SUMS.txt`](SHA256SUMS.txt) | Checksums for the repository's prototype files |
 
-## Current Capabilities
+## Run the tests
 
-- Evaluates supplied agent-action records.
-- Checks actions against supplied authorization policies.
-- Classifies actions as AUTHORIZED, UNAUTHORIZED, or INDETERMINATE.
-- Produces human-readable explanations.
-- Includes a synthetic JSON report generated separately in Colab.
-- Includes 35 test cases across two standalone test suites.
+From the repository directory:
 
-## Project Files
+```sh
+python test_open_evidence.py
+python test_boundary_cases.py
+```
 
-- open_evidence.py — Authorization evaluator.
-- test_open_evidence.py — 17 authorization tests.
-- test_boundary_cases.py — 18 boundary tests.
-- Open_Evidence_Audit_v02.json — Synthetic demonstration report.
+The 35 cases cover defined scenarios. Passing them does not establish comprehensive security or resistance to adversarial inputs. The standalone evaluator does not generate the bundled demonstration report.
 
-## Running the Tests
+## Scope and limitations
 
-Run the following command in Python's working environment:
+Open Evidence evaluates the records and rules it is given. It does not authenticate agent identities, verify the origin or integrity of records, authenticate policies, or prove that a recorded action occurred. It does not intercept tool calls, enforce permissions, or provide cryptographic attestation.
 
-    python test_open_evidence.py
-    python test_boundary_cases.py
-
-## Important Limitations
-
-This prototype does not independently authenticate agent activity records or authorization policies.
-
-It does not enforce permissions or intercept actual agent actions.
-
-AUTHORIZED means that a supplied record matches a rule in the supplied policy. It does not prove that the agent was genuinely authorized in a real environment.
-
-INDETERMINATE must not be treated as permission to execute an action.
-
-The two standalone test suites cover 35 defined scenarios. They do not establish comprehensive security or resistance to adversarial manipulation.
-
-## Research Direction
-
-Future development may include:
-
-- Evidence provenance and integrity validation.
-- More extensive adversarial testing.
-- Reproducible evaluation datasets.
-- Improved audit reporting.
-- Independent technical review.
-
-## Status
-
-Research prototype. Not approved for operational security enforcement.
-
-Public release and intellectual-property review are pending.
-
-## Verified Prototype Scope
-
-The standalone module provides the evaluate_action() function.
-
-It checks supplied action records against supplied authorization rules
-and returns a classification, explanation, and limitation flags.
-
-The JSON demonstration report was generated separately in Google Colab.
-Standalone JSON report generation is not yet implemented.
-
-## Verification Boundaries
-
-The prototype currently does not:
-
-- Authenticate agent identities.
-- Verify the origin or integrity of action records.
-- Authenticate authorization policies.
-- Enforce permissions or intercept agent tool calls.
-- Prove that an agent performed a recorded action.
-- Provide cryptographic attestation of AI behavior.
-
-The current 35 passing test cases cover defined scenarios.
-They do not demonstrate comprehensive security.
-
-The prototype is not intended for operational enforcement.
-
-## Research and Publication Status
-
-Open Evidence is a separate, independently developed research project.
-It does not incorporate WolfTrack's existing proprietary code.
-
-Public release and intellectual-property review remain pending.
-
-## License
-
-MIT License. See LICENSE. Public release remains pending.
+This is the public v0.2 **research prototype**. It is not intended for operational security enforcement. Open Evidence is a separate project from WolfTrack; the repository's [MIT License](LICENSE) applies to Open Evidence, not to WolfTrack.
